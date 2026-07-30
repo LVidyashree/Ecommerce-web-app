@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The General Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">GS</span>
+      <div class="brand-text">
+        <h1>The General Store</h1>
+        <p>est. online, stocked daily</p>
+      </div>
+    </div>
+
+    <nav class="tabs" id="mainTabs">
+      <button class="tab-btn active" data-view="shop">Shop</button>
+      <button class="tab-btn" data-view="orders">Track Order</button>
+      <button class="tab-btn" data-view="admin">Manage Stock</button>
+    </nav>
+
+    <button class="cart-btn" id="cartToggle">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- SHOP VIEW -->
+  <section class="view active" id="view-shop">
+    <div class="view-heading">
+      <h2>On the shelf</h2>
+      <input type="search" id="searchInput" placeholder="Search products…">
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- ORDER TRACKING VIEW -->
+  <section class="view" id="view-orders">
+    <div class="view-heading">
+      <h2>Track an order</h2>
+    </div>
+    <div class="track-box">
+      <input type="text" id="trackInput" placeholder="Enter your order ID, e.g. GS-1042">
+      <button id="trackBtn" class="btn-primary">Track</button>
+    </div>
+    <div id="trackResult"></div>
+
+    <div class="view-heading" style="margin-top:2.5rem;">
+      <h3>All orders</h3>
+    </div>
+    <div id="ordersList" class="orders-list"></div>
+  </section>
+
+  <!-- ADMIN / PRODUCT MANAGEMENT VIEW -->
+  <section class="view" id="view-admin">
+    <div class="view-heading">
+      <h2>Manage stock</h2>
+    </div>
+
+    <form id="productForm" class="product-form">
+      <input type="hidden" id="editId">
+      <div class="form-row">
+        <label>Product name
+          <input type="text" id="pName" required>
+        </label>
+        <label>Category
+          <input type="text" id="pCategory" placeholder="e.g. Pantry" required>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Price (₹)
+          <input type="number" id="pPrice" min="0" step="0.01" required>
+        </label>
+        <label>Stock quantity
+          <input type="number" id="pStock" min="0" step="1" required>
+        </label>
+      </div>
+      <label>Description
+        <textarea id="pDesc" rows="2" placeholder="Short description"></textarea>
+      </label>
+      <label>Image URL
+        <input type="text" id="pImage" placeholder="https://… (leave blank for a placeholder)">
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="formSubmitBtn">Add product</button>
+        <button type="button" class="btn-ghost" id="formCancelBtn" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <div class="view-heading" style="margin-top:2.5rem;">
+      <h3>Current inventory</h3>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="adminTable">
+        <thead>
+          <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button id="closeCart" class="icon-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotal">₹0.00</span>
+    </div>
+    <label class="checkout-field">Delivery name
+      <input type="text" id="custName" placeholder="Full name">
+    </label>
+    <label class="checkout-field">Delivery address
+      <input type="text" id="custAddress" placeholder="Where should we send it?">
+    </label>
+    <button class="btn-primary btn-block" id="checkoutBtn">Place order</button>
+    <p class="cart-empty-note" id="cartEmptyNote">Your cart is empty.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
